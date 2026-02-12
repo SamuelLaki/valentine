@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Head from "next/head";
 import confetti from "canvas-confetti"; // Import confetti from the canvas-confetti package
 
@@ -8,8 +8,6 @@ export default function Home() {
   const [noButtonPosition, setNoButtonPosition] = useState({ top: 0, left: 0 });
   const [yesClicked, setYesClicked] = useState(false);
   const [hearts, setHearts] = useState<string[]>([]); // State to store hearts
-  const [currentRow, setCurrentRow] = useState<number>(0); // Keeps track of the current row
-  const [heartIndex, setHeartIndex] = useState<number>(0); // Keeps track of the heart position
 
   const maxHeartsPerRow = 10; // Increased number of hearts per row for longer rows
 
@@ -31,14 +29,6 @@ export default function Home() {
 
     // Generate hearts one by one
     const heartInterval = setInterval(() => {
-      setHeartIndex((prevIndex) => {
-        const newIndex = prevIndex + 1;
-        if (newIndex % maxHeartsPerRow === 0) {
-          setCurrentRow((prevRow) => prevRow + 1); // Move to the next row
-        }
-        return newIndex;
-      });
-
       setHearts((prevHearts) => [...prevHearts, '♥']);
     }, 500); // Add a new heart every 500ms
 
@@ -146,7 +136,7 @@ export default function Home() {
         textAlign: "center"
       }}
     >
-      "Every moment with you feels like a beautiful song, one I want to play forever"
+      &quot;Every moment with you feels like a beautiful song, one I want to play forever&quot;
     </p>
   </div>
 )}
